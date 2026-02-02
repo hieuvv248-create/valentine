@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>💕 THIS PAGE MADE FOR MY LITTLE PRINCESS 💕</title>
+
+<style>
+body {
+  background-color: #f8cfd4;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  font-family: Arial, sans-serif;
+  margin: 0;
+  overflow: hidden;
+}
+
+.box {
+  background: white;
+  padding: 40px;
+  border-radius: 25px;
+  text-align: center;
+  width: 520px;
+  box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+  position: relative;
+}
+
+.emoji {
+  font-size: 80px;
+}
+
+h2 {
+  font-size: 26px;
+  margin: 25px 0;
+}
+
+.buttons {
+  margin-top: 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  position: relative;
+  height: 120px;
+}
+
+button {
+  padding: 14px 40px;
+  font-size: 18px;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+}
+
+#yes {
+  background-color: #ff4d6d;
+  color: white;
+}
+
+#no {
+  background-color: #ddd;
+  position: absolute;
+  top: 60px;
+}
+
+/* ===== BOX SAU KHI BẤM YES ===== */
+.final-box {
+  display: none;
+  background: white;
+  padding: 50px;
+  border-radius: 25px;
+  text-align: center;
+  width: 520px;
+  box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+  position: relative;
+}
+
+.final-text {
+  font-size: 30px;
+  font-weight: bold;
+  line-height: 1.5;
+  color: #ff4d6d; /* MÀU HỒNG */
+}
+
+/* ===== TRÁI TIM ===== */
+.heart {
+  position: absolute;
+  font-size: 30px;
+  pointer-events: none;
+  animation: explode 1.4s ease-out forwards;
+}
+
+@keyframes explode {
+  from {
+    transform: translate(0,0) scale(1);
+    opacity: 1;
+  }
+  to {
+    transform: translate(var(--x), var(--y)) scale(2);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- BOX BAN ĐẦU -->
+<div class="box" id="box">
+  <div class="emoji">💕🦆💕</div>
+  <h2>WILL YOU BE MY VALENTINE?</h2>
+  <div class="buttons">
+    <button id="yes" onclick="yesClick()">Yes</button>
+    <button id="no" onmouseenter="moveNo()">No</button>
+  </div>
+</div>
+
+<!-- BOX TRẮNG SAU -->
+<div class="final-box" id="finalBox">
+  <div class="final-text">
+    I KNEW IT 💖<br>
+    LOVE YOU SO MUCH<br>
+    MOAH MOAH 😘
+  </div>
+</div>
+
+<script>
+function moveNo() {
+  const no = document.getElementById("no");
+  const buttons = document.querySelector(".buttons");
+
+  const maxX = buttons.clientWidth - no.offsetWidth;
+  const maxY = buttons.clientHeight - no.offsetHeight;
+
+  no.style.left = Math.random() * maxX + "px";
+  no.style.top = Math.random() * maxY + "px";
+}
+
+function yesClick() {
+  document.getElementById("box").style.display = "none";
+  const finalBox = document.getElementById("finalBox");
+  finalBox.style.display = "block";
+
+  // NỔ 3 ĐỢT
+  explodeHearts(finalBox, 0);
+  explodeHearts(finalBox, 500);
+  explodeHearts(finalBox, 1000);
+}
+
+function explodeHearts(container, delay) {
+  setTimeout(() => {
+    const rect = container.getBoundingClientRect();
+    const centerX = rect.width / 2;
+    const centerY = rect.height / 2;
+
+    for (let i = 0; i < 30; i++) {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerHTML = ["💖","💗","❤️"][Math.floor(Math.random()*3)];
+
+      const angle = Math.random() * Math.PI * 2;
+      const distance = 180 + Math.random() * 220;
+
+      heart.style.left = centerX + "px";
+      heart.style.top = centerY + "px";
+      heart.style.setProperty("--x", Math.cos(angle) * distance + "px");
+      heart.style.setProperty("--y", Math.sin(angle) * distance + "px");
+
+      container.appendChild(heart);
+      setTimeout(() => heart.remove(), 1400);
+    }
+  }, delay);
+}
+</script>
+
+
+</body>
+</html>
